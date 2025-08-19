@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopKart – Your Online Store</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./ecommerce.css" />
+    <script defer src="./ecommerce.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="#home" class="brand">
+          <span class="brand-mark">🛍️</span>
+          <span class="brand-name">ShopKart</span>
+        </a>
+
+        <div class="search-wrap">
+          <input id="search" class="input search" placeholder="Search for products..." />
+          <button id="btn-search" class="btn btn-primary">Search</button>
+          <div id="search-suggestions" class="suggestions" hidden></div>
+        </div>
+
+        <nav class="nav">
+          <a href="#home" id="nav-home" class="navlink active">Home</a>
+          <a href="#cart" id="nav-cart" class="navlink">Cart <span id="cart-count" class="badge">0</span></a>
+          <span class="spacer"></span>
+          <span id="user-display" class="user-display"></span>
+          <a href="#login" id="nav-login" class="navlink">Login</a>
+          <button id="btn-logout" class="btn btn-text" style="display:none;">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Deals you can't miss</h1>
+          <p>Discover top picks across phones, laptops, audio and more.</p>
+          <a href="#home" class="btn btn-accent">Browse Products</a>
+        </div>
+      </section>
+
+      <!-- Home / Products -->
+      <section id="section-home" class="section">
+        <div class="toolbar">
+          <div class="filter-group">
+            <label class="label">Category</label>
+            <select id="filter-category" class="select"></select>
+          </div>
+          <div class="filter-group">
+            <label class="label">Sort</label>
+            <select id="filter-sort" class="select">
+              <option value="relevance">Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A → Z</option>
+              <option value="name-desc">Name: Z → A</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="label">Per page</label>
+            <select id="filter-page-size" class="select">
+              <option>8</option>
+              <option selected>12</option>
+              <option>16</option>
+              <option>24</option>
+            </select>
+          </div>
+          <span class="spacer"></span>
+          <div id="results-count" class="muted"></div>
+        </div>
+
+        <div id="products-grid" class="grid"></div>
+        <div id="products-empty" class="empty" style="display:none;">No products found.</div>
+
+        <div class="pagination" id="pagination" hidden>
+          <button id="page-prev" class="btn" disabled>Prev</button>
+          <span id="page-indicator" class="muted">Page 1</span>
+          <button id="page-next" class="btn">Next</button>
+        </div>
+      </section>
+
+      <!-- Cart -->
+      <section id="section-cart" class="section" hidden>
+        <h2>Your Cart</h2>
+        <div id="cart-items" class="cart-list"></div>
+        <div id="cart-empty" class="empty" style="display:none;">Your cart is empty.</div>
+        <div class="cart-footer">
+          <div class="total">Subtotal: $<span id="cart-total">0.00</span></div>
+          <button id="btn-checkout" class="btn btn-primary">Proceed to Checkout</button>
+        </div>
+      </section>
+
+      <!-- Auth -->
+      <section id="section-auth" class="section" hidden>
+        <div class="auth-tabs">
+          <button id="tab-login" class="tab active">Login</button>
+          <button id="tab-signup" class="tab">Sign up</button>
+        </div>
+
+        <form id="form-login" class="form" autocomplete="on">
+          <h2>Login</h2>
+          <label>Email<input type="email" id="login-email" class="input" required /></label>
+          <label>Password<input type="password" id="login-password" class="input" required /></label>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <form id="form-signup" class="form" autocomplete="on" hidden>
+          <h2>Create account</h2>
+          <label>Name<input type="text" id="signup-name" class="input" required /></label>
+          <label>Email<input type="email" id="signup-email" class="input" required /></label>
+          <label>Password<input type="password" id="signup-password" class="input" required /></label>
+          <button type="submit" class="btn btn-primary">Sign up</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-dismiss="modal"></div>
+      <div class="modal-content">
+        <button class="modal-close" data-dismiss="modal">×</button>
+        <div class="modal-body">
+          <img id="modal-image" alt="Product" />
+          <div class="modal-info">
+            <h3 id="modal-title"></h3>
+            <div class="modal-price" id="modal-price"></div>
+            <p id="modal-desc" class="muted"></p>
+            <div id="modal-thumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;"></div>
+            <button id="modal-add" class="btn btn-accent">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer class="site-footer">
+      <div class="container">© <span id="year"></span> ShopKart • Connected to http://localhost:5001</div>
+    </footer>
+  </body>
+</html>
